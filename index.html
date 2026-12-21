@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>اختبار قواعد اللغة الروسية (26 - 50)</title>
+<style>
+  :root {
+    --primary: #0284C7;
+    --primary-dark: #0369A1;
+    --accent: #F59E0B;
+    --bg: #0F172A;
+    --card: #1E293B;
+    --card-light: #334155;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --green: #22C55E;
+    --red: #EF4444;
+    --wa: #16A34A;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: radial-gradient(circle at top, #0C4A6E 0%, #0F172A 65%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 560px;
+    padding: 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top-brand {
+    text-align: center;
+    padding: 10px 12px;
+    background: rgba(2, 132, 199, 0.2);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 14px;
+    margin-bottom: 12px;
+  }
+
+  .top-brand h1 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #38BDF8;
+    direction: ltr;
+  }
+
+  .top-brand p {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    color: #E0F2FE;
+    font-weight: 700;
+  }
+
+  .screen {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  .hero-box {
+    background: var(--card);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 20px;
+    padding: 22px 18px;
+    text-align: center;
+    margin: auto 0;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  .hero-icon {
+    font-size: 2.8rem;
+    margin-bottom: 8px;
+  }
+
+  .hero-box h2 {
+    margin: 0 0 8px;
+    font-size: 1.32rem;
+    color: #38BDF8;
+  }
+
+  .hero-box p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .warning-note {
+    background: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    color: #FCA5A5;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+
+  .input-group {
+    text-align: right;
+    margin-bottom: 14px;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #E0F2FE;
+    margin-bottom: 6px;
+  }
+
+  .name-input {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 2px solid rgba(56, 189, 248, 0.45);
+    background: #0F172A;
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .name-input:focus {
+    border-color: #38BDF8;
+  }
+
+  .err-msg {
+    color: #F87171;
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-top: 6px;
+    min-height: 18px;
+  }
+
+  .primary-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #0284C7, #0EA5E9);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 14px;
+    padding: 15px;
+    font-size: 1.08rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.45);
+    transition: transform 0.12s;
+  }
+
+  .primary-btn:active {
+    transform: scale(0.97);
+  }
+
+  .wa-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #15803D, #22C55E);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 14px;
+    padding: 15px;
+    font-size: 1.06rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(34, 197, 94, 0.35);
+    margin-top: 10px;
+    transition: transform 0.12s;
+  }
+
+  .wa-btn:active {
+    transform: scale(0.97);
+  }
+
+  .hud {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .hud-item {
+    background: var(--card);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 12px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+
+  .hud-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    display: block;
+  }
+
+  .hud-val {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #F8FAFC;
+  }
+
+  .hud-val.gold { color: #FBBF24; }
+  .hud-val.timer-txt { color: #F59E0B; }
+
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: var(--card);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0284C7, #38BDF8, #22C55E);
+    transition: width 0.3s ease;
+  }
+
+  .timer-wrap {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .timer-bar {
+    height: 100%;
+    width: 100%;
+    background: #F59E0B;
+    transition: width 0.1s linear, background-color 0.3s;
+  }
+
+  .game-card {
+    background: var(--card);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 18px;
+    padding: 18px 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    margin-bottom: 14px;
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .q-badge {
+    background: rgba(2, 132, 199, 0.28);
+    color: #7DD3FC;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .status-pill {
+    font-size: 0.9rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    visibility: hidden;
+  }
+
+  .status-pill.ok {
+    visibility: visible;
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ADE80;
+    border: 1px solid #22C55E;
+  }
+
+  .status-pill.no {
+    visibility: visible;
+    background: rgba(239, 68, 68, 0.2);
+    color: #F87171;
+    border: 1px solid #EF4444;
+  }
+
+  .q-sentence {
+    font-family: 'Times New Roman', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-align: center;
+    direction: ltr;
+    background: rgba(15, 23, 42, 0.65);
+    padding: 16px 12px;
+    border-radius: 14px;
+    border: 1px dashed rgba(56, 189, 248, 0.4);
+    margin-bottom: 16px;
+    user-select: none;
+  }
+
+  .opts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    direction: ltr;
+  }
+
+  .ans-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--card-light);
+    border: 2px solid rgba(148, 163, 184, 0.25);
+    border-radius: 13px;
+    padding: 13px 14px;
+    color: #F8FAFC;
+    font-family: 'Times New Roman', Georgia, serif;
+    font-size: 1.12rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.1s, background 0.15s, border-color 0.15s;
+    user-select: none;
+  }
+
+  .ans-btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .ans-btn:disabled {
+    cursor: default;
+  }
+
+  .ans-btn.selected-lock {
+    background: rgba(2, 132, 199, 0.35);
+    border-color: #38BDF8;
+    color: #E0F2FE;
+    font-weight: 700;
+  }
+
+  .ans-btn.correct-reveal {
+    background: rgba(34, 197, 94, 0.25);
+    border-color: #22C55E;
+    color: #DCFCE7;
+    font-weight: 700;
+  }
+
+  .ans-btn.wrong-reveal {
+    background: rgba(239, 68, 68, 0.25);
+    border-color: #EF4444;
+    color: #FEE2E2;
+    font-weight: 700;
+  }
+
+  .ans-btn.dimmed {
+    opacity: 0.42;
+  }
+
+  .feedback-box {
+    display: none;
+    margin-top: 14px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    border-right: 4px solid #F59E0B;
+    border-radius: 13px;
+    padding: 12px 14px;
+    text-align: right;
+  }
+
+  .feedback-box.show {
+    display: block;
+  }
+
+  .feedback-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #4ADE80;
+    margin-bottom: 5px;
+    direction: ltr;
+    text-align: left;
+  }
+
+  .feedback-reason {
+    font-size: 0.92rem;
+    color: #F8FAFC;
+    line-height: 1.6;
+  }
+
+  .feedback-countdown {
+    margin-top: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #FBBF24;
+  }
+
+  .summary-box {
+    background: rgba(15, 23, 42, 0.65);
+    padding: 16px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    margin: 14px 0;
+  }
+
+  .summary-student {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #FBBF24;
+    margin-bottom: 6px;
+  }
+
+  .summary-box strong {
+    display: block;
+    font-size: 1.45rem;
+    color: #38BDF8;
+    margin-bottom: 4px;
+  }
+
+  .summary-box span {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .footer-wish {
+    margin: 10px 0 0;
+    font-family: 'Times New Roman', Georgia, serif;
+    font-size: 1.15rem;
+    color: #FBBF24;
+    font-weight: 700;
+  }
+
+  .review-header {
+    background: var(--card);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 16px;
+    padding: 14px 16px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .review-header h2 {
+    margin: 0 0 6px;
+    font-size: 1.2rem;
+    color: #38BDF8;
+  }
+  .review-header p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .review-item {
+    background: var(--card);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    border-right: 4px solid #EF4444;
+    border-radius: 14px;
+    padding: 14px;
+    text-align: right;
+  }
+  .review-q-num {
+    display: inline-block;
+    background: rgba(239, 68, 68, 0.2);
+    color: #FCA5A5;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .review-q-text {
+    font-family: 'Times New Roman', Georgia, serif;
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    direction: ltr;
+    text-align: left;
+    margin-bottom: 10px;
+    background: rgba(15, 23, 42, 0.55);
+    padding: 8px 10px;
+    border-radius: 10px;
+  }
+  .review-ans-row {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    line-height: 1.5;
+  }
+  .review-wrong-ans { color: #F87171; font-weight: 700; }
+  .review-correct-ans { color: #4ADE80; font-weight: 700; }
+  .review-exp {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    font-size: 0.9rem;
+    color: #E2E8F0;
+    line-height: 1.6;
+  }
+  .perfect-box {
+    background: rgba(34, 197, 94, 0.14);
+    border: 1px solid rgba(34, 197, 94, 0.5);
+    border-radius: 16px;
+    padding: 22px 16px;
+    text-align: center;
+    color: #DCFCE7;
+  }
+  .perfect-box h3 { margin: 6px 0; color: #4ADE80; font-size: 1.2rem; }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="top-brand">
+    <h1>Тест по грамматике русского языка (26–50)</h1>
+    <p>مختبر ورقة و قلم • د. محمد صالح استانبولي</p>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="start-screen" class="screen active">
+    <div class="hero-box">
+      <div class="hero-icon">📝</div>
+      <h2>اختبار قواعد اللغة الروسية (26 - 50)</h2>
+      <p><strong>25 سؤالاً</strong> • <strong>60 ثانية</strong> لكل سؤال (+ الثواني الزائدة من السؤال السابق) • عند الخطأ تظهر الإجابة الصحيحة مع شرح القاعدة • انتقال تلقائي ولا يمكن إعادة الاختبار.</p>
+
+      <div class="warning-note">⚠️ ممنوع فتح الاختبار من متصفح آخر.</div>
+
+      <div class="input-group">
+        <label for="student-name">الاسم الثلاثي للطالب:</label>
+        <input type="text" id="student-name" class="name-input" placeholder="اكتب الاسم الثلاثي كاملاً هنا" autocomplete="name">
+        <div class="err-msg" id="name-err"></div>
+      </div>
+
+      <button type="button" class="primary-btn" id="start-btn">بدء الاختبار الآن</button>
+    </div>
+  </div>
+
+  <!-- LOCKED SCREEN IF ALREADY COMPLETED -->
+  <div id="locked-screen" class="screen">
+    <div class="hero-box" id="locked-hero-box">
+      <div class="hero-icon">🔒</div>
+      <h2>تم إنهاء الاختبار مسبقاً</h2>
+      <p>لا يُسمح بإعادة الاختبار بعد إكماله.</p>
+      <div class="warning-note">⚠️ ممنوع فتح الاختبار من متصفح آخر.</div>
+      <div class="summary-box">
+        <div class="summary-student" id="locked-student">الطالب: —</div>
+        <strong id="locked-score">0 / 25</strong>
+        <span>النتيجة المسجلة</span>
+      </div>
+      <button type="button" class="wa-btn" id="locked-wa-btn">إرسال النتيجة مباشرة عبر الواتساب</button>
+      <p class="footer-wish">Удачи вам!</p>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen" class="screen">
+    <div class="hud">
+      <div class="hud-item">
+        <span class="hud-label">السؤال</span>
+        <span class="hud-val" id="hud-q">1 / 25</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">الوقت</span>
+        <span class="hud-val timer-txt" id="hud-time">60s</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">الدرجة</span>
+        <span class="hud-val gold" id="hud-score">0</span>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="timer-wrap">
+      <div class="timer-bar" id="timer-bar"></div>
+    </div>
+
+    <div class="game-card">
+      <div class="q-meta">
+        <span class="q-badge" id="q-orig-num">سؤال #1</span>
+        <span class="status-pill" id="status-pill">تم التثبيت</span>
+      </div>
+
+      <div class="q-sentence" id="q-text">Мы смотрим фильм ...</div>
+
+      <div class="opts-list" id="opts-list"></div>
+
+      <div class="feedback-box" id="feedback-box">
+        <div class="feedback-title" id="feedback-title"></div>
+        <div class="feedback-reason" id="feedback-reason"></div>
+        <div class="feedback-countdown" id="feedback-countdown"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- END SCREEN -->
+  <div id="end-screen" class="screen">
+    <div class="hero-box">
+      <div class="hero-icon">✅</div>
+      <h2>تم إنهاء الاختبار</h2>
+      <p>تم تسجيل نتيجتك النهائية ولا تتوفر إمكانية لإعادة الاختبار.</p>
+      <div class="warning-note">⚠️ ممنوع فتح الاختبار من متصفح آخر.</div>
+
+      <div class="summary-box">
+        <div class="summary-student" id="final-student">الطالب: —</div>
+        <strong id="final-correct">0 / 25</strong>
+        <span>الإجابات الصحيحة</span>
+      </div>
+
+      <button type="button" class="primary-btn" id="end-review-btn">مراجعة الأخطاء والتصحيح قبل الإرسال</button>
+      <button type="button" class="wa-btn" id="end-wa-btn">إرسال النتيجة مباشرة عبر الواتساب</button>
+
+      <p class="footer-wish">Удачи вам!</p>
+    </div>
+  </div>
+
+  <!-- REVIEW MISTAKES SCREEN -->
+  <div id="review-screen" class="screen">
+    <div class="review-header">
+      <h2>مراجعة الأخطاء والتصحيح قبل الإرسال</h2>
+      <p id="review-subtitle">الأسئلة التي أخطأ فيها الطالب مع شرح القاعدة</p>
+      <div class="summary-box" style="margin:10px 0 0;padding:12px;">
+        <div class="summary-student" id="review-student">الطالب: —</div>
+        <strong id="review-score">0 / 25</strong>
+        <span>الإجابات الصحيحة</span>
+      </div>
+    </div>
+    <div class="review-list" id="review-list"></div>
+    <button type="button" class="wa-btn" id="review-wa-btn">إرسال النتيجة عبر الواتساب وإغلاق الصفحة</button>
+    <p class="footer-wish" style="text-align:center;">Удачи вам!</p>
+  </div>
+
+  <!-- CLOSED SCREEN (FALLBACK IF BROWSER BLOCKS window.close) -->
+  <div id="closed-screen" class="screen">
+    <div class="hero-box">
+      <div class="hero-icon">🔒</div>
+      <h2>تم إرسال النتيجة وإغلاق الجلسة</h2>
+      <p>تم إرسال نتيجتك إلى الواتساب بنجاح. إذا لم تُغلق نافذة المتصفح تلقائياً، يمكنك إغلاقها الآن.</p>
+      <div class="warning-note">⚠️ تم قفل الاختبار ولا يمكن إعادته.</div>
+      <p class="footer-wish">Удачи вам!</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const QUIZ_KEY = "ru_gram_26_50_v1_done";
+  const LEGACY_QUIZ_KEYS = ["ru_gram_26_50_v1_done", "ru_gram_26_50_v1_done_v7", "ru_gram_26_50_v1_done_v5"];
+  const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+  const EXPIRY_STORAGE_KEY = "ru_gram_26_50_v1_exp";
+  const EXPIRY_COOKIE_KEY = "ru_gram_26_50_v1_exp_c";
+  const COOKIE_LAYERS = [
+    "ru_gram_26_50_v1_c1",
+    "ru_gram_26_50_v1_c2",
+    "ru_gram_26_50_v1_c3",
+    "ru_gram_26_50_v1_c4",
+    "ru_gram_26_c1_v7",
+    "ru_gram_26_c2_v7",
+    "ru_gram_26_c3_v7",
+    "ru_gram_26_c4_v7",
+    "ru_gram_26_c1_v5",
+    "ru_gram_26_c2_v5",
+    "ru_gram_26_c3_v5",
+    "ru_gram_26_c4_v5"
+  ];
+  const WIN_MARKER = "RU_GRAM_26_50_V1_FINISHED";
+  const WHATSAPP_PHONE = "963938790250";
+  const QUESTIONS = [
+    { id: 26, q: "Вы смотрите ...", opts: ["иностранных фильмов", "иностранным фильмам", "иностранных фильмах", "иностранные фильмы"], ans: 3, exp: "الفعل (смотреть что?) يطلب مفعولاً به (Винительный падеж) جماد في الجمع دون حرف جر، فيطابق حالة الرفع: (-ые) و(-ы)." },
+    { id: 27, q: "Ты пригласишь на день рождения ...", opts: ["твои одноклассники", "твоим одноклассникам", "твоих одноклассников", "твоих одноклассниках"], ans: 2, exp: "الفعل (приглашать кого?) يطلب المفعول به (Винительный падеж)، ولأن (одноклассники) اسم حي في الجمع فإنه يطابق حالة المضاف إليه (Родительный): (твоих одноклассников)." },
+    { id: 28, q: "Вы поедете встречать ...", opts: ["наших знакомых", "наши знакомые", "нашим знакомым", "о наших знакомых"], ans: 0, exp: "الفعل (встречать кого?) يطلب المفعول به (Винительный падеж)، والاسم (знакомые) حي في الجمع فيطابق حالة المضاف إليه (Родительный): (наших знакомых)." },
+    { id: 29, q: "Вчера у нас были ...", opts: ["интересных уроков", "интересным урокам", "интересных уроках", "интересные уроки"], ans: 3, exp: "الاسم هنا فاعل في حالة الرفع (Именительный падеж) في الجمع (были что? — كانت لدينا دروس): (интересные уроки)." },
+    { id: 30, q: "Сегодня к нам в гости придут ...", opts: ["наших друзей", "наши друзья", "нашим друзьям", "наших друзьях"], ans: 1, exp: "الاسم هنا فاعل في حالة الرفع (Именительный падеж) في الجمع (придут кто? — سيأتي أصدقاؤنا): (наши друзья)." },
+    { id: 31, q: "Мы знаем ...", opts: ["иностранных языков", "иностранным языкам", "иностранные языки", "иностранных языках"], ans: 2, exp: "الفعل (знать что?) يطلب المفعول به (Винительный падеж) للجماد في الجمع، وهو يطابق حالة الرفع (Именительный): (иностранные языки)." },
+    { id: 32, q: "В вашем городе много ...", opts: ["высоких зданий", "высокие здания", "высоким зданиям", "высоких зданиях"], ans: 0, exp: "الكلمة (много) تطلب دائماً حالة المضاف إليه (Родительный падеж) في الجمع: (-их) للصفة وبدون نهاية للاسم المحايد المنتهي بـ (-ие) لتصبح (зданий)." },
+    { id: 33, q: "В вашей стране много ...", opts: ["современные города", "современным городам", "современных городах", "современных городов"], ans: 3, exp: "الكلمة (много) تطلب حالة المضاف إليه (Родительный падеж) في الجمع: (-ых) للصفة و(-ов) للاسم المذكر (город)." },
+    { id: 34, q: "У тебя нет ...?", opts: ["мои книги", "моих книг", "моим книгам", "моих книгах"], ans: 1, exp: "كلمة النفي (нет) تطلب حالة المضاف إليه (Родительный падеж) في الجمع: (моих) لضمير الملكية وحذف (-а) من الاسم المؤنث (книга) لتصبح (книг)." },
+    { id: 35, q: "Встретимся дома ...", opts: ["твои друзья", "твоим друзьям", "у твоих друзей", "твоих друзьях"], ans: 2, exp: "للدلالة على التواجد عند شخص (у кого?) نستخدم حرف الجر (у) مع حالة المضاف إليه (Родительный падеж) في الجمع: (у твоих друзей)." },
+    { id: 36, q: "Это будет сюрприз ...", opts: ["для наших родителей", "наши родители", "нашим родителям", "наших родителях"], ans: 0, exp: "حرف الجر (для = من أجل/لـ) يطلب دائماً حالة المضاف إليه (Родительный падеж) في الجمع: (для наших родителей)." },
+    { id: 37, q: "В нашем городе много ...", opts: ["широкие улицы", "широким улицам", "широких улицах", "широких улиц"], ans: 3, exp: "الكلمة (много) تطلب حالة المضاف إليه (Родительный падеж) في الجمع: (-их) للصفة وحذف (-а) من الاسم المؤنث (улица) لتصبح (улиц)." },
+    { id: 38, q: "Я хочу поехать ...", opts: ["других стран", "другим странам", "в другие страны", "о других странах"], ans: 2, exp: "للدلالة على الاتجاه إلى مكان (куда?) مع الفعل (поехать) نستخدم (в + Винительный падеж) للجماد في الجمع: (в другие страны)." },
+    { id: 39, q: "Родители отправляют детей ...", opts: ["в языковые лагеря", "языковых лагерей", "языковым лагерям", "языковых лагерях"], ans: 0, exp: "للدلالة على الاتجاه (куда?) مع الفعل (отправляют) نستخدم (в + Винительный падеж) للجماد في الجمع، ويجمع (лагерь) على (лагеря)." },
+    { id: 40, q: "В нашем городе много ...", opts: ["новые магазины", "новым магазинам", "новых магазинах", "новых магазинов"], ans: 3, exp: "الكلمة (много) تطلب حالة المضاف إليه (Родительный падеж) في الجمع: (-ых) للصفة و(-ов) للاسم المذكر (магазин)." },
+    { id: 41, q: "Мы часто видим ...", opts: ["иностранные туристы", "иностранных туристов", "иностранным туристам", "иностранных туристах"], ans: 1, exp: "الفعل (видеть кого?) يطلب المفعول به (Винительный падеж)، ولأن (туристы) اسم حي في الجمع فإنه يطابق حالة المضاف إليه (Родительный): (иностранных туристов)." },
+    { id: 42, q: "В старом городе есть ...", opts: ["древние памятники", "древних памятников", "древним памятникам", "древних памятниках"], ans: 0, exp: "مع الفعل (есть = يوجد) يكون الاسم فاعلاً في حالة الرفع (Именительный падеж) في الجمع: (древние памятники)." },
+    { id: 43, q: "Мы говорили ...", opts: ["известные учёные", "известных учёных", "известным учёным", "об известных учёных"], ans: 3, exp: "الفعل (говорить о ком?) يطلب حرف الجر (о / об) مع حالة المجرور (Предложный падеж) في الجمع: (об известных учёных)." },
+    { id: 44, q: "У меня нет ...", opts: ["новые журналы", "новым журналам", "новых журналов", "новых журналах"], ans: 2, exp: "كلمة النفي (нет) تطلب دائماً حالة المضاف إليه (Родительный падеж) في الجمع: (-ых) للصفة و(-ов) للاسم المذكر (журнал)." },
+    { id: 45, q: "Мы приехали ...", opts: ["из южных городов", "южные города", "южным городам", "южных городов"], ans: 0, exp: "حرف الجر (из = من) مع (откуда?) يطلب حالة المضاف إليه (Родительный падеж) في الجمع: (из южных городов)." },
+    { id: 46, q: "Я встретил на выставке ...", opts: ["старые друзья", "старым друзьям", "старых друзьях", "старых друзей"], ans: 3, exp: "الفعل (встретил кого?) يطلب المفعول به (Винительный падеж)، ولأن (друзья) اسم حي في الجمع فإنه يطابق حالة المضاف إليه (Родительный): (старых друзей)." },
+    { id: 47, q: "Мы читаем книги ...", opts: ["известные писатели", "об известных писателях", "известных писателей", "известным писателям"], ans: 1, exp: "نقرأ كتباً عن من؟ (о ком?)؛ حرف الجر (о / об) يطلب حالة المجرور (Предложный падеж) في الجمع: (об известных писателях)." },
+    { id: 48, q: "Студенты живут ...", opts: ["в новых общежитиях", "новые общежития", "новых общежитий", "новым общежитиям"], ans: 0, exp: "للدلالة على مكان السكن الثابت (где?) نستخدم (в + Предложный падеж) في الجمع: (-ых) للصفة و(-ях) للاسم (общежитие)." },
+    { id: 49, q: "Гид показывает туристам ...", opts: ["достопримечательностей города", "достопримечательностям города", "достопримечательности города", "достопримечательностях города"], ans: 2, exp: "الفعل (показывать что?) يطلب المفعول به (Винительный падеж) للجماد في الجمع، وهو يطابق حالة الرفع: (достопримечательности города)." },
+    { id: 50, q: "В библиотеке много ...", opts: ["интересные книги", "интересным книгам", "интересных книгах", "интересных книг"], ans: 3, exp: "الكلمة (много) تطلب حالة المضاف إليه (Родительный падеж) في الجمع: (-ых) للصفة وحذف (-а) من الاسم المؤنث (книга) لتصبح (книг)." }
+  ];
+
+  const LETTERS = ["а)", "б)", "в)", "г)"];
+  const QUESTION_TIME = 60;
+  const CORRECT_ADVANCE_MS = 350;
+  const WRONG_READ_MS = 4500;
+
+  let carryoverSeconds = 0;
+  let currentIndex = 0;
+  let correctCount = 0;
+  let wrongAnswers = [];
+  let studentName = "";
+  let locked = false;
+  let timerInterval = null;
+  let advanceTimeout = null;
+  let feedbackCountdownInterval = null;
+  let timeRemaining = QUESTION_TIME;
+
+  function readExpiryDeadline() {
+    try {
+      const cParts = document.cookie.split("; ");
+      for (let i = 0; i < cParts.length; i++) {
+        if (cParts[i].indexOf(EXPIRY_COOKIE_KEY + "=") === 0) {
+          const val = Number(decodeURIComponent(cParts[i].slice(EXPIRY_COOKIE_KEY.length + 1)));
+          if (Number.isFinite(val) && val > 0) return val;
+        }
+      }
+    } catch (e) {}
+
+    try {
+      const lsVal = Number(localStorage.getItem(EXPIRY_STORAGE_KEY));
+      if (Number.isFinite(lsVal) && lsVal > 0) return lsVal;
+    } catch (e) {}
+
+    try {
+      const ssVal = Number(sessionStorage.getItem(EXPIRY_STORAGE_KEY));
+      if (Number.isFinite(ssVal) && ssVal > 0) return ssVal;
+    } catch (e) {}
+
+    return null;
+  }
+
+  function ensureExpiryDeadline() {
+    let deadline = readExpiryDeadline();
+    if (!deadline) {
+      deadline = Date.now() + SEVEN_DAYS_MS;
+    }
+    const tenYears = 60 * 60 * 24 * 365 * 10;
+    try {
+      document.cookie = EXPIRY_COOKIE_KEY + "=" + encodeURIComponent(String(deadline)) + "; max-age=" + tenYears + "; path=/; SameSite=Lax";
+    } catch (e) {}
+    try { localStorage.setItem(EXPIRY_STORAGE_KEY, String(deadline)); } catch (e) {}
+    try { sessionStorage.setItem(EXPIRY_STORAGE_KEY, String(deadline)); } catch (e) {}
+    return deadline;
+  }
+
+  function isQuizExpired() {
+    const deadline = ensureExpiryDeadline();
+    return Date.now() > deadline;
+  }
+
+  function parseRecord(raw) {
+    if (!raw) return null;
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.completed === true) return parsed;
+    } catch (e) {}
+    return null;
+  }
+
+  function readSingleCookie(name) {
+    try {
+      const parts = document.cookie.split("; ");
+      for (let i = 0; i < parts.length; i++) {
+        if (parts[i].indexOf(name + "=") === 0) {
+          return decodeURIComponent(parts[i].slice(name.length + 1));
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function writeSingleCookie(name, value, maxAgeSec, extraAttrs) {
+    try {
+      document.cookie = name + "=" + encodeURIComponent(value) + "; max-age=" + maxAgeSec + "; path=/; SameSite=Lax" + (extraAttrs || "");
+    } catch (e) {}
+  }
+
+  function readLockRecord() {
+    for (let i = 0; i < COOKIE_LAYERS.length; i++) {
+      const rec = parseRecord(readSingleCookie(COOKIE_LAYERS[i]));
+      if (rec) return rec;
+    }
+
+    for (let i = 0; i < LEGACY_QUIZ_KEYS.length; i++) {
+      try {
+        const rec = parseRecord(localStorage.getItem(LEGACY_QUIZ_KEYS[i]));
+        if (rec) return rec;
+      } catch (e) {}
+    }
+
+    for (let i = 0; i < LEGACY_QUIZ_KEYS.length; i++) {
+      try {
+        const rec = parseRecord(sessionStorage.getItem(LEGACY_QUIZ_KEYS[i]));
+        if (rec) return rec;
+      } catch (e) {}
+    }
+
+    try {
+      if (typeof window.name === "string" && window.name.indexOf(WIN_MARKER + ":") === 0) {
+        const rec = parseRecord(window.name.slice(WIN_MARKER.length + 1));
+        if (rec) return rec;
+      }
+    } catch (e) {}
+
+    return null;
+  }
+
+  function encodeUtf8Base64(str) {
+    try {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function writeLockRecord(name, score, total, mistakes) {
+    const payload = JSON.stringify({
+      completed: true,
+      student: name || "غير محدد",
+      correct: score,
+      total: total,
+      mistakes: Array.isArray(mistakes) ? mistakes : (Array.isArray(wrongAnswers) ? wrongAnswers : []),
+      ts: Date.now()
+    });
+
+    const fiveYears = 60 * 60 * 24 * 365 * 5;
+    const tenYears = 60 * 60 * 24 * 365 * 10;
+    const secureFlag = window.location.protocol === "https:" ? "; Secure" : "";
+
+    writeSingleCookie(COOKIE_LAYERS[0], payload, fiveYears, "");
+    writeSingleCookie(COOKIE_LAYERS[1], payload, tenYears, "");
+    writeSingleCookie(COOKIE_LAYERS[2], "1", tenYears, secureFlag);
+    const b64 = encodeUtf8Base64(payload);
+    if (b64) {
+      writeSingleCookie(COOKIE_LAYERS[3], b64, tenYears, "");
+    }
+
+    for (let i = 0; i < LEGACY_QUIZ_KEYS.length; i++) {
+      try { localStorage.setItem(LEGACY_QUIZ_KEYS[i], payload); } catch (e) {}
+      try { sessionStorage.setItem(LEGACY_QUIZ_KEYS[i], payload); } catch (e) {}
+    }
+    try { window.name = WIN_MARKER + ":" + payload; } catch (e) {}
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(function(s) {
+      s.classList.remove("active");
+    });
+    const target = document.getElementById(id);
+    if (target) target.classList.add("active");
+  }
+
+  function showExpiredScreen() {
+    clearInterval(timerInterval);
+    clearTimeout(advanceTimeout);
+    clearInterval(feedbackCountdownInterval);
+    const hero = document.getElementById("locked-hero-box");
+    if (hero) {
+      hero.innerHTML =
+        '<div class="hero-icon">⏳</div>' +
+        '<h2>انتهت صلاحية الاختبار</h2>' +
+        '<p>تم تحديد صلاحية هذا الاختبار بـ <strong>7 أيام فقط</strong> وقد انتهت المدة المحددة ولا يمكن تشغيله بعد الآن.</p>' +
+        '<div class="warning-note">⚠️ الرابط غير صالح بعد انتهاء فترة الـ 7 أيام.</div>' +
+        '<p class="footer-wish">Удачи вам!</p>';
+    }
+    showScreen("locked-screen");
+  }
+
+  function checkAlreadyCompleted() {
+    if (isQuizExpired()) {
+      showExpiredScreen();
+      return true;
+    }
+    const data = readLockRecord();
+    if (data && data.completed) {
+      studentName = data.student || "غير محدد";
+      correctCount = typeof data.correct === "number" ? data.correct : 0;
+      const lockedStudentEl = document.getElementById("locked-student");
+      const lockedScoreEl = document.getElementById("locked-score");
+      if (lockedStudentEl) lockedStudentEl.textContent = "الطالب: " + studentName;
+      if (lockedScoreEl) lockedScoreEl.textContent = correctCount + " / " + QUESTIONS.length;
+      showScreen("locked-screen");
+      return true;
+    }
+    return false;
+  }
+
+  function startQuiz() {
+    if (checkAlreadyCompleted()) return;
+
+    const inputEl = document.getElementById("student-name");
+    const errEl = document.getElementById("name-err");
+    const rawName = (inputEl ? inputEl.value : "").trim().replace(/\s+/g, " ");
+    const parts = rawName.split(" ").filter(Boolean);
+
+    if (parts.length < 3) {
+      if (errEl) errEl.textContent = "يرجى إدخال الاسم الثلاثي كاملاً (ثلاثة أسماء على الأقل) لبدء الاختبار.";
+      if (inputEl) inputEl.focus();
+      return;
+    }
+
+    if (errEl) errEl.textContent = "";
+    studentName = rawName;
+    currentIndex = 0;
+    correctCount = 0;
+    wrongAnswers = [];
+    carryoverSeconds = 0;
+    showScreen("game-screen");
+    loadQuestion();
+  }
+
+  function startTimer() {
+    clearInterval(timerInterval);
+    timeRemaining = QUESTION_TIME + carryoverSeconds;
+    const initialTotal = timeRemaining;
+    carryoverSeconds = 0;
+
+    const bar = document.getElementById("timer-bar");
+    const timeTxt = document.getElementById("hud-time");
+    if (bar) {
+      bar.style.width = "100%";
+      bar.style.backgroundColor = "#F59E0B";
+    }
+    if (timeTxt) {
+      timeTxt.textContent = Math.ceil(timeRemaining) + "s";
+      timeTxt.style.color = "#F59E0B";
+    }
+
+    timerInterval = setInterval(function() {
+      if (locked) {
+        clearInterval(timerInterval);
+        return;
+      }
+      timeRemaining -= 0.1;
+      const clamped = Math.max(0, timeRemaining);
+      if (bar) {
+        bar.style.width = ((clamped / initialTotal) * 100) + "%";
+      }
+      if (timeTxt) {
+        timeTxt.textContent = Math.ceil(clamped) + "s";
+      }
+
+      if (clamped <= 5) {
+        if (bar) bar.style.backgroundColor = "#EF4444";
+        if (timeTxt) timeTxt.style.color = "#F87171";
+      } else {
+        if (bar) bar.style.backgroundColor = "#F59E0B";
+        if (timeTxt) timeTxt.style.color = "#F59E0B";
+      }
+      if (timeRemaining <= 0) {
+        clearInterval(timerInterval);
+        handleTimeout();
+      }
+    }, 100);
+  }
+
+  function loadQuestion() {
+    clearTimeout(advanceTimeout);
+    clearInterval(feedbackCountdownInterval);
+    locked = false;
+    const item = QUESTIONS[currentIndex];
+
+    document.getElementById("hud-q").textContent = (currentIndex + 1) + " / " + QUESTIONS.length;
+    document.getElementById("hud-score").textContent = correctCount;
+    document.getElementById("progress-bar").style.width = ((currentIndex / QUESTIONS.length) * 100) + "%";
+
+    document.getElementById("q-orig-num").textContent = "سؤال #" + item.id;
+    const pill = document.getElementById("status-pill");
+    pill.className = "status-pill";
+    pill.textContent = "";
+
+    const fbBox = document.getElementById("feedback-box");
+    fbBox.classList.remove("show");
+    document.getElementById("feedback-title").textContent = "";
+    document.getElementById("feedback-reason").textContent = "";
+    document.getElementById("feedback-countdown").textContent = "";
+
+    document.getElementById("q-text").textContent = item.q;
+
+    const optsList = document.getElementById("opts-list");
+    optsList.innerHTML = "";
+
+    item.opts.forEach(function(opt, idx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ans-btn";
+      btn.dataset.idx = String(idx);
+      btn.innerHTML = "<span><strong>" + LETTERS[idx] + "</strong> " + opt + "</span><span></span>";
+      btn.addEventListener("click", function() {
+        selectAnswer(btn, idx);
+      });
+      optsList.appendChild(btn);
+    });
+
+    startTimer();
+  }
+
+  function lockOptionsCorrect(chosenBtn) {
+    document.querySelectorAll(".ans-btn").forEach(function(btn) {
+      btn.disabled = true;
+      if (btn === chosenBtn) {
+        btn.classList.add("selected-lock");
+      } else {
+        btn.classList.add("dimmed");
+      }
+    });
+  }
+
+  function revealWrongAndShowExplanation(chosenIdx, item) {
+    const correctIdx = item.ans;
+    document.querySelectorAll(".ans-btn").forEach(function(btn) {
+      btn.disabled = true;
+      const idx = Number(btn.dataset.idx);
+      const badgeSpan = btn.querySelector("span:last-child");
+      if (idx === correctIdx) {
+        btn.classList.add("correct-reveal");
+        if (badgeSpan) badgeSpan.textContent = "✔";
+      } else if (idx === chosenIdx) {
+        btn.classList.add("wrong-reveal");
+        if (badgeSpan) badgeSpan.textContent = "✘";
+      } else {
+        btn.classList.add("dimmed");
+      }
+    });
+
+    const fbBox = document.getElementById("feedback-box");
+    const fbTitle = document.getElementById("feedback-title");
+    const fbReason = document.getElementById("feedback-reason");
+    const fbCount = document.getElementById("feedback-countdown");
+
+    fbTitle.textContent = "✔ الإجابة الصحيحة: " + LETTERS[correctIdx] + " " + item.opts[correctIdx];
+    fbReason.textContent = "السبب: " + item.exp;
+    fbBox.classList.add("show");
+
+    let leftMs = WRONG_READ_MS;
+    fbCount.textContent = "الانتقال التلقائي خلال " + Math.ceil(leftMs / 1000) + " ثوانٍ...";
+    clearInterval(feedbackCountdownInterval);
+    feedbackCountdownInterval = setInterval(function() {
+      leftMs -= 200;
+      if (leftMs <= 0) {
+        clearInterval(feedbackCountdownInterval);
+        fbCount.textContent = "جارٍ الانتقال...";
+      } else {
+        fbCount.textContent = "الانتقال التلقائي خلال " + Math.ceil(leftMs / 1000) + " ثوانٍ...";
+      }
+    }, 200);
+
+    clearTimeout(advanceTimeout);
+    advanceTimeout = setTimeout(goToNextOrFinish, WRONG_READ_MS);
+  }
+
+  function goToNextOrFinish() {
+    clearInterval(feedbackCountdownInterval);
+    if (currentIndex < QUESTIONS.length - 1) {
+      currentIndex++;
+      loadQuestion();
+    } else {
+      finishQuiz();
+    }
+  }
+
+  function selectAnswer(chosenBtn, chosenIdx) {
+    if (locked) return;
+    locked = true;
+    clearInterval(timerInterval);
+    carryoverSeconds = Math.max(0, timeRemaining);
+
+    const item = QUESTIONS[currentIndex];
+    const isCorrect = chosenIdx === item.ans;
+
+    if (isCorrect) {
+      lockOptionsCorrect(chosenBtn);
+      correctCount++;
+      document.getElementById("hud-score").textContent = correctCount;
+      const pill = document.getElementById("status-pill");
+      pill.textContent = "إجابة صحيحة";
+      pill.className = "status-pill ok";
+
+      clearTimeout(advanceTimeout);
+      advanceTimeout = setTimeout(goToNextOrFinish, CORRECT_ADVANCE_MS);
+    } else {
+      document.getElementById("hud-score").textContent = correctCount;
+      const pill = document.getElementById("status-pill");
+      pill.textContent = "إجابة خاطئة";
+      pill.className = "status-pill no";
+
+      revealWrongAndShowExplanation(chosenIdx, item);
+    }
+  }
+
+  function handleTimeout() {
+    if (locked) return;
+    locked = true;
+    const item = QUESTIONS[currentIndex];
+    wrongAnswers.push({ id: item.id, chosen: -1 });
+
+    const pill = document.getElementById("status-pill");
+    pill.textContent = "انتهى الوقت";
+    pill.className = "status-pill no";
+
+    revealWrongAndShowExplanation(-1, item);
+  }
+
+  function renderReviewScreen() {
+    const data = readLockRecord();
+    const mistakes = (Array.isArray(wrongAnswers) && wrongAnswers.length > 0)
+      ? wrongAnswers
+      : ((data && Array.isArray(data.mistakes)) ? data.mistakes : []);
+
+    const displayStudent = studentName || (data && data.student) || "غير محدد";
+    const displayCorrect = (typeof correctCount === "number" && correctCount > 0)
+      ? correctCount
+      : ((data && typeof data.correct === "number") ? data.correct : 0);
+
+    const revStudentEl = document.getElementById("review-student");
+    const revScoreEl = document.getElementById("review-score");
+    if (revStudentEl) revStudentEl.textContent = "الطالب: " + displayStudent;
+    if (revScoreEl) revScoreEl.textContent = displayCorrect + " / " + QUESTIONS.length;
+
+    const listEl = document.getElementById("review-list");
+    const subEl = document.getElementById("review-subtitle");
+    listEl.innerHTML = "";
+
+    if (!mistakes || mistakes.length === 0) {
+      if (displayCorrect === QUESTIONS.length) {
+        if (subEl) subEl.textContent = "رائع! لم تخطئ في أي سؤال.";
+        listEl.innerHTML =
+          '<div class="perfect-box">' +
+          '<div style="font-size:2.4rem;">🏆</div>' +
+          '<h3>إجابات مثالية!</h3>' +
+          '<p>أجبت على جميع الأسئلة بشكل صحيح دون أي أخطاء.</p>' +
+          '</div>';
+      } else {
+        if (subEl) subEl.textContent = "الإجابات الصحيحة: " + displayCorrect + " من " + QUESTIONS.length;
+        listEl.innerHTML =
+          '<div class="perfect-box" style="background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.5); color: #FEF3C7;">' +
+          '<div style="font-size:2.4rem;">ℹ️</div>' +
+          '<h3 style="color:#FBBF24;">تفاصيل الأخطاء غير محفوظة</h3>' +
+          '<p>تم تسجيل هذه النتيجة من نسخة سابقة قبل تفعيل ميزة حفظ الأخطاء.</p>' +
+          '</div>';
+      }
+    } else {
+      if (subEl) subEl.textContent = "عدد الأسئلة التي أخطأت فيها: " + mistakes.length + " من " + QUESTIONS.length;
+      mistakes.forEach(function(m) {
+        const qObj = QUESTIONS.find(function(q) { return q.id === m.id; });
+        if (!qObj) return;
+        const chosenText = (m.chosen >= 0 && m.chosen < qObj.opts.length)
+          ? (LETTERS[m.chosen] + " " + qObj.opts[m.chosen])
+          : "لم يتم الاختيار (انتهى الوقت)";
+        const correctText = LETTERS[qObj.ans] + " " + qObj.opts[qObj.ans];
+        const card = document.createElement("div");
+        card.className = "review-item";
+        card.innerHTML =
+          '<span class="review-q-num">سؤال #' + qObj.id + '</span>' +
+          '<div class="review-q-text">' + qObj.q + '</div>' +
+          '<div class="review-ans-row">إجابتك: <span class="review-wrong-ans" dir="ltr">' + chosenText + '</span></div>' +
+          '<div class="review-ans-row">الإجابة الصحيحة: <span class="review-correct-ans" dir="ltr">' + correctText + '</span></div>' +
+          '<div class="review-exp"><strong>الشرح:</strong> ' + qObj.exp + '</div>';
+        listEl.appendChild(card);
+      });
+    }
+
+    showScreen("review-screen");
+  }
+
+  function finishQuiz() {
+    clearInterval(timerInterval);
+    clearTimeout(advanceTimeout);
+    clearInterval(feedbackCountdownInterval);
+    document.getElementById("progress-bar").style.width = "100%";
+    document.getElementById("final-student").textContent = "الطالب: " + studentName;
+    document.getElementById("final-correct").textContent = correctCount + " / " + QUESTIONS.length;
+
+    writeLockRecord(studentName, correctCount, QUESTIONS.length, wrongAnswers);
+
+    renderReviewScreen();
+  }
+
+  function buildWhatsAppUrl(nameVal, scoreVal) {
+    const msg =
+      "نتيجة اختبار قواعد اللغة الروسية (26–50)\n" +
+      "الاسم الثلاثي للطالب: " + nameVal + "\n" +
+      "الدرجة: " + scoreVal + " / " + QUESTIONS.length;
+    return "https://wa.me/" + WHATSAPP_PHONE + "?text=" + encodeURIComponent(msg);
+  }
+
+  function triggerWhatsAppNavigation(url) {
+    try {
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_top";
+      a.rel = "noopener noreferrer";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } catch (e) {}
+
+    setTimeout(function() {
+      try {
+        window.location.href = url;
+      } catch (e) {}
+    }, 80);
+
+    setTimeout(function() {
+      try {
+        window.open("", "_self");
+        window.close();
+      } catch (e) {}
+    }, 450);
+
+    setTimeout(function() {
+      showScreen("closed-screen");
+    }, 1150);
+  }
+
+  function sendToWhatsApp() {
+    const url = buildWhatsAppUrl(studentName || "غير محدد", correctCount);
+    triggerWhatsAppNavigation(url);
+  }
+
+  function sendToWhatsAppFromLocked() {
+    const data = readLockRecord();
+    const n = (data && data.student) || studentName || "غير محدد";
+    const s = (data && typeof data.correct === "number") ? data.correct : correctCount;
+    const url = buildWhatsAppUrl(n, s);
+    triggerWhatsAppNavigation(url);
+  }
+
+  document.getElementById("start-btn").addEventListener("click", startQuiz);
+  document.getElementById("locked-wa-btn").addEventListener("click", sendToWhatsAppFromLocked);
+  document.getElementById("end-review-btn").addEventListener("click", renderReviewScreen);
+  document.getElementById("end-wa-btn").addEventListener("click", sendToWhatsApp);
+  document.getElementById("review-wa-btn").addEventListener("click", sendToWhatsApp);
+
+  checkAlreadyCompleted();
+  window.addEventListener("pageshow", checkAlreadyCompleted);
+})();
+</script>
+</body>
+</html>
