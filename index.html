@@ -34,6 +34,13 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input {
+    -webkit-user-select: text;
+    user-select: text;
   }
 
   .app-shell {
@@ -169,6 +176,24 @@
   }
 
   .primary-btn:active {
+    transform: scale(0.97);
+  }
+
+  .secondary-btn {
+    width: 100%;
+    background: var(--card-light);
+    color: #E0F2FE;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 14px;
+    padding: 13px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.12s;
+  }
+
+  .secondary-btn:active {
     transform: scale(0.97);
   }
 
@@ -355,14 +380,7 @@
     font-weight: 700;
   }
 
-  .ans-btn.correct-reveal {
-    background: rgba(34, 197, 94, 0.25);
-    border-color: #22C55E;
-    color: #DCFCE7;
-    font-weight: 700;
-  }
-
-  .ans-btn.wrong-reveal {
+  .ans-btn.wrong-lock {
     background: rgba(239, 68, 68, 0.25);
     border-color: #EF4444;
     color: #FEE2E2;
@@ -371,43 +389,6 @@
 
   .ans-btn.dimmed {
     opacity: 0.42;
-  }
-
-  .feedback-box {
-    display: none;
-    margin-top: 14px;
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid rgba(251, 191, 36, 0.45);
-    border-right: 4px solid #F59E0B;
-    border-radius: 13px;
-    padding: 12px 14px;
-    text-align: right;
-  }
-
-  .feedback-box.show {
-    display: block;
-  }
-
-  .feedback-title {
-    font-size: 0.92rem;
-    font-weight: 800;
-    color: #4ADE80;
-    margin-bottom: 5px;
-    direction: ltr;
-    text-align: left;
-  }
-
-  .feedback-reason {
-    font-size: 0.92rem;
-    color: #F8FAFC;
-    line-height: 1.6;
-  }
-
-  .feedback-countdown {
-    margin-top: 8px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: #FBBF24;
   }
 
   .summary-box {
@@ -538,9 +519,9 @@
     <div class="hero-box">
       <div class="hero-icon">📝</div>
       <h2>اختبار قواعد اللغة الروسية (26 - 50)</h2>
-      <p><strong>25 سؤالاً</strong> • <strong>60 ثانية</strong> لكل سؤال (+ الثواني الزائدة من السؤال السابق) • عند الخطأ تظهر الإجابة الصحيحة مع شرح القاعدة • انتقال تلقائي ولا يمكن إعادة الاختبار.</p>
+      <p><strong>25 سؤالاً</strong> • <strong>60 ثانية</strong> لكل سؤال (+ الثواني الزائدة من السؤال السابق) • أثناء الحل يظهر فقط صح أو خطأ • الإجابات الصحيحة والشرح تظهر في النهاية • انتقال تلقائي ولا يمكن إعادة الاختبار.</p>
 
-      <div class="warning-note">⚠️ ممنوع فتح الاختبار من متصفح آخر.</div>
+      <div class="warning-note">⚠️ ممنوع الخروج من صفحة الاختبار أو فتحه من متصفح آخر — سيتم قفل المحاولة فوراً.</div>
 
       <div class="input-group">
         <label for="student-name">الاسم الثلاثي للطالب:</label>
@@ -557,7 +538,7 @@
     <div class="hero-box" id="locked-hero-box">
       <div class="hero-icon">🔒</div>
       <h2>تم إنهاء الاختبار مسبقاً</h2>
-      <p>لا يُسمح بإعادة الاختبار بعد إكماله.</p>
+      <p>لا يُسمح بإعادة الاختبار بعد بدئه أو إكماله.</p>
       <div class="warning-note">⚠️ ممنوع فتح الاختبار من متصفح آخر.</div>
       <div class="summary-box">
         <div class="summary-student" id="locked-student">الطالب: —</div>
@@ -565,6 +546,7 @@
         <span>النتيجة المسجلة</span>
       </div>
       <button type="button" class="wa-btn" id="locked-wa-btn">إرسال النتيجة مباشرة عبر الواتساب</button>
+      <button type="button" class="secondary-btn" id="locked-review-btn">عرض الأخطاء والتصحيح</button>
       <p class="footer-wish">Удачи вам!</p>
     </div>
   </div>
@@ -600,15 +582,9 @@
         <span class="status-pill" id="status-pill">تم التثبيت</span>
       </div>
 
-      <div class="q-sentence" id="q-text">Мы смотрим фильм ...</div>
+      <div class="q-sentence" id="q-text">Вы смотрите ...</div>
 
       <div class="opts-list" id="opts-list"></div>
-
-      <div class="feedback-box" id="feedback-box">
-        <div class="feedback-title" id="feedback-title"></div>
-        <div class="feedback-reason" id="feedback-reason"></div>
-        <div class="feedback-countdown" id="feedback-countdown"></div>
-      </div>
     </div>
   </div>
 
@@ -649,12 +625,13 @@
     <p class="footer-wish" style="text-align:center;">Удачи вам!</p>
   </div>
 
-  <!-- CLOSED SCREEN (FALLBACK IF BROWSER BLOCKS window.close) -->
+  <!-- CLOSED SCREEN -->
   <div id="closed-screen" class="screen">
     <div class="hero-box">
       <div class="hero-icon">🔒</div>
       <h2>تم إرسال النتيجة وإغلاق الجلسة</h2>
-      <p>تم إرسال نتيجتك إلى الواتساب بنجاح. إذا لم تُغلق نافذة المتصفح تلقائياً، يمكنك إغلاقها الآن.</p>
+      <p>إذا لم يفتح تطبيق الواتساب تلقائياً، اضغط على الزر الأخضر أدناه لفتح المحادثة مباشرة.</p>
+      <a id="manual-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="wa-btn" style="display:block;text-decoration:none;text-align:center;margin-bottom:12px;">فتح الواتساب وإرسال النتيجة</a>
       <div class="warning-note">⚠️ تم قفل الاختبار ولا يمكن إعادته.</div>
       <p class="footer-wish">Удачи вам!</p>
     </div>
@@ -663,27 +640,156 @@
 
 <script>
 (function() {
-  const QUIZ_KEY = "ru_gram_26_50_v1_done";
-  const LEGACY_QUIZ_KEYS = ["ru_gram_26_50_v1_done", "ru_gram_26_50_v1_done_v7", "ru_gram_26_50_v1_done_v5"];
+  const QUIZ_KEY = "ru_gram_26_50_v3_done";
+  const LEGACY_QUIZ_KEYS = ["ru_gram_26_50_v1_done", "ru_gram_26_50_v1_done_v7", "ru_gram_26_50_v1_done_v5", "ru_gram_26_50_v2_done", QUIZ_KEY];
   const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
-  const EXPIRY_STORAGE_KEY = "ru_gram_26_50_v1_exp";
-  const EXPIRY_COOKIE_KEY = "ru_gram_26_50_v1_exp_c";
+  const EXPIRY_STORAGE_KEY = "ru_gram_26_50_v3_exp";
+  const EXPIRY_COOKIE_KEY = "ru_gram_26_50_v3_exp_c";
   const COOKIE_LAYERS = [
+    "ru_gram_26_50_v3_c1",
+    "ru_gram_26_50_v3_c2",
+    "ru_gram_26_50_v3_c3",
+    "ru_gram_26_50_v3_c4",
     "ru_gram_26_50_v1_c1",
-    "ru_gram_26_50_v1_c2",
-    "ru_gram_26_50_v1_c3",
-    "ru_gram_26_50_v1_c4",
-    "ru_gram_26_c1_v7",
-    "ru_gram_26_c2_v7",
-    "ru_gram_26_c3_v7",
-    "ru_gram_26_c4_v7",
-    "ru_gram_26_c1_v5",
-    "ru_gram_26_c2_v5",
-    "ru_gram_26_c3_v5",
-    "ru_gram_26_c4_v5"
+    "ru_gram_26_50_v1_c2"
   ];
-  const WIN_MARKER = "RU_GRAM_26_50_V1_FINISHED";
+  const WIN_MARKER = "RU_GRAM_26_50_V3_FINISHED";
   const WHATSAPP_PHONE = "963938790250";
+
+  const LOCK_DB_NAME = "ru_gram_26_50_lock_db_v3";
+  const LOCK_STORE_NAME = "locks";
+  const LOCK_CACHE_NAME = "ru_gram_26_50_lock_cache_v3";
+  const LOCK_CACHE_URL = "/__ru_gram_26_50_v3_lock__";
+
+  // Disable right-click and copy/inspect shortcuts
+  document.addEventListener("contextmenu", function(e) { e.preventDefault(); });
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key.toUpperCase())) || (e.ctrlKey && ["U", "S", "C"].includes(e.key.toUpperCase()))) {
+      e.preventDefault();
+    }
+  });
+
+  function getBrowserFingerprintKey() {
+    try {
+      const raw = [
+        navigator.userAgent || "",
+        navigator.language || "",
+        navigator.platform || "",
+        (screen && screen.width) || 0,
+        (screen && screen.height) || 0,
+        (screen && screen.colorDepth) || 0,
+        (navigator.hardwareConcurrency || 0),
+        (navigator.deviceMemory || 0),
+        Intl.DateTimeFormat().resolvedOptions().timeZone || ""
+      ].join("|");
+      let h = 2166136261;
+      for (let i = 0; i < raw.length; i++) {
+        h ^= raw.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return "fp_" + (h >>> 0).toString(16);
+    } catch (e) {
+      return "fp_default";
+    }
+  }
+
+  const FP_SUFFIX = "_" + getBrowserFingerprintKey();
+
+  function openLockDb() {
+    return new Promise(function(resolve) {
+      try {
+        if (!("indexedDB" in window)) return resolve(null);
+        const req = indexedDB.open(LOCK_DB_NAME, 1);
+        req.onupgradeneeded = function() {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(LOCK_STORE_NAME)) {
+            db.createObjectStore(LOCK_STORE_NAME, { keyPath: "key" });
+          }
+        };
+        req.onsuccess = function() { resolve(req.result); };
+        req.onerror = function() { resolve(null); };
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  function writeIndexedDbLock(key, payloadStr) {
+    openLockDb().then(function(db) {
+      if (!db) return;
+      try {
+        const tx = db.transaction(LOCK_STORE_NAME, "readwrite");
+        tx.objectStore(LOCK_STORE_NAME).put({ key: key, payload: payloadStr, ts: Date.now() });
+        tx.objectStore(LOCK_STORE_NAME).put({ key: key + FP_SUFFIX, payload: payloadStr, ts: Date.now() });
+      } catch (e) {}
+    });
+  }
+
+  function readIndexedDbLock(key) {
+    return new Promise(function(resolve) {
+      openLockDb().then(function(db) {
+        if (!db) return resolve(null);
+        try {
+          const tx = db.transaction(LOCK_STORE_NAME, "readonly");
+          const store = tx.objectStore(LOCK_STORE_NAME);
+          const req = store.get(key);
+          req.onsuccess = function() {
+            if (req.result && req.result.payload) return resolve(req.result.payload);
+            const req2 = store.get(key + FP_SUFFIX);
+            req2.onsuccess = function() { resolve(req2.result ? req2.result.payload : null); };
+            req2.onerror = function() { resolve(null); };
+          };
+          req.onerror = function() { resolve(null); };
+        } catch (e) { resolve(null); }
+      });
+    });
+  }
+
+  function writeCacheLock(key, payloadStr) {
+    try {
+      if (!("caches" in window)) return;
+      caches.open(LOCK_CACHE_NAME).then(function(cache) {
+        const resp = new Response(payloadStr, { headers: { "Content-Type": "application/json" } });
+        cache.put(LOCK_CACHE_URL + "/" + encodeURIComponent(key), resp).catch(function() {});
+      }).catch(function() {});
+    } catch (e) {}
+  }
+
+  function readCacheLock(key) {
+    return new Promise(function(resolve) {
+      try {
+        if (!("caches" in window)) return resolve(null);
+        caches.open(LOCK_CACHE_NAME).then(function(cache) {
+          cache.match(LOCK_CACHE_URL + "/" + encodeURIComponent(key)).then(function(resp) {
+            if (!resp) return resolve(null);
+            resp.text().then(function(t) { resolve(t || null); }).catch(function() { resolve(null); });
+          }).catch(function() { resolve(null); });
+        }).catch(function() { resolve(null); });
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  function writePreStartAttemptLock(quizKey, studentNameVal) {
+    const marker = JSON.stringify({ started: true, student: studentNameVal || "غير محدد", ts: Date.now() });
+    const keys = [quizKey + "_started", quizKey + "_started" + FP_SUFFIX];
+    keys.forEach(function(k) {
+      try { localStorage.setItem(k, marker); } catch (e) {}
+      try { sessionStorage.setItem(k, marker); } catch (e) {}
+      writeSingleCookie(k, marker, 60 * 60 * 24 * 365 * 10, "");
+      writeCacheLock(k, marker);
+    });
+    writeIndexedDbLock(quizKey + "_started", marker);
+  }
+
+  function hasPreStartAttemptLock(quizKey) {
+    const keys = [quizKey + "_started", quizKey + "_started" + FP_SUFFIX];
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      try { if (localStorage.getItem(k)) return true; } catch (e) {}
+      try { if (sessionStorage.getItem(k)) return true; } catch (e) {}
+      try { if (readSingleCookie(k)) return true; } catch (e) {}
+    }
+    return false;
+  }
+
   const QUESTIONS = [
     { id: 26, q: "Вы смотрите ...", opts: ["иностранных фильмов", "иностранным фильмам", "иностранных фильмах", "иностранные фильмы"], ans: 3, exp: "الفعل (смотреть что?) يطلب مفعولاً به (Винительный падеж) جماد في الجمع دون حرف جر، فيطابق حالة الرفع: (-ые) و(-ы)." },
     { id: 27, q: "Ты пригласишь на день рождения ...", opts: ["твои одноклассники", "твоим одноклассникам", "твоих одноклассников", "твоих одноклассниках"], ans: 2, exp: "الفعل (приглашать кого?) يطلب المفعول به (Винительный падеж)، ولأن (одноклассники) اسم حي في الجمع فإنه يطابق حالة المضاف إليه (Родительный): (твоих одноклассников)." },
@@ -714,8 +820,7 @@
 
   const LETTERS = ["а)", "б)", "в)", "г)"];
   const QUESTION_TIME = 60;
-  const CORRECT_ADVANCE_MS = 350;
-  const WRONG_READ_MS = 4500;
+  const NEXT_ADVANCE_MS = 650;
 
   let carryoverSeconds = 0;
   let currentIndex = 0;
@@ -723,9 +828,9 @@
   let wrongAnswers = [];
   let studentName = "";
   let locked = false;
+  let quizActive = false;
   let timerInterval = null;
   let advanceTimeout = null;
-  let feedbackCountdownInterval = null;
   let timeRemaining = QUESTION_TIME;
 
   function readExpiryDeadline() {
@@ -738,37 +843,29 @@
         }
       }
     } catch (e) {}
-
     try {
       const lsVal = Number(localStorage.getItem(EXPIRY_STORAGE_KEY));
       if (Number.isFinite(lsVal) && lsVal > 0) return lsVal;
     } catch (e) {}
-
     try {
       const ssVal = Number(sessionStorage.getItem(EXPIRY_STORAGE_KEY));
       if (Number.isFinite(ssVal) && ssVal > 0) return ssVal;
     } catch (e) {}
-
     return null;
   }
 
   function ensureExpiryDeadline() {
     let deadline = readExpiryDeadline();
-    if (!deadline) {
-      deadline = Date.now() + SEVEN_DAYS_MS;
-    }
+    if (!deadline) deadline = Date.now() + SEVEN_DAYS_MS;
     const tenYears = 60 * 60 * 24 * 365 * 10;
-    try {
-      document.cookie = EXPIRY_COOKIE_KEY + "=" + encodeURIComponent(String(deadline)) + "; max-age=" + tenYears + "; path=/; SameSite=Lax";
-    } catch (e) {}
+    try { document.cookie = EXPIRY_COOKIE_KEY + "=" + encodeURIComponent(String(deadline)) + "; max-age=" + tenYears + "; path=/; SameSite=Lax"; } catch (e) {}
     try { localStorage.setItem(EXPIRY_STORAGE_KEY, String(deadline)); } catch (e) {}
     try { sessionStorage.setItem(EXPIRY_STORAGE_KEY, String(deadline)); } catch (e) {}
     return deadline;
   }
 
   function isQuizExpired() {
-    const deadline = ensureExpiryDeadline();
-    return Date.now() > deadline;
+    return Date.now() > ensureExpiryDeadline();
   }
 
   function parseRecord(raw) {
@@ -803,28 +900,32 @@
       const rec = parseRecord(readSingleCookie(COOKIE_LAYERS[i]));
       if (rec) return rec;
     }
-
+    try {
+      const fpRec = parseRecord(localStorage.getItem(QUIZ_KEY + FP_SUFFIX));
+      if (fpRec) return fpRec;
+    } catch (e) {}
+    try {
+      const fpCookie = parseRecord(readSingleCookie(QUIZ_KEY + FP_SUFFIX));
+      if (fpCookie) return fpCookie;
+    } catch (e) {}
     for (let i = 0; i < LEGACY_QUIZ_KEYS.length; i++) {
       try {
         const rec = parseRecord(localStorage.getItem(LEGACY_QUIZ_KEYS[i]));
         if (rec) return rec;
       } catch (e) {}
     }
-
     for (let i = 0; i < LEGACY_QUIZ_KEYS.length; i++) {
       try {
         const rec = parseRecord(sessionStorage.getItem(LEGACY_QUIZ_KEYS[i]));
         if (rec) return rec;
       } catch (e) {}
     }
-
     try {
       if (typeof window.name === "string" && window.name.indexOf(WIN_MARKER + ":") === 0) {
         const rec = parseRecord(window.name.slice(WIN_MARKER.length + 1));
         if (rec) return rec;
       }
     } catch (e) {}
-
     return null;
   }
 
@@ -832,9 +933,7 @@
     try {
       const bytes = new TextEncoder().encode(str);
       let bin = "";
-      for (let i = 0; i < bytes.length; i++) {
-        bin += String.fromCharCode(bytes[i]);
-      }
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
       return btoa(bin);
     } catch (e) {
       return "";
@@ -847,7 +946,7 @@
       student: name || "غير محدد",
       correct: score,
       total: total,
-      mistakes: Array.isArray(mistakes) ? mistakes : (Array.isArray(wrongAnswers) ? wrongAnswers : []),
+      mistakes: Array.isArray(mistakes) ? mistakes : [],
       ts: Date.now()
     });
 
@@ -859,29 +958,33 @@
     writeSingleCookie(COOKIE_LAYERS[1], payload, tenYears, "");
     writeSingleCookie(COOKIE_LAYERS[2], "1", tenYears, secureFlag);
     const b64 = encodeUtf8Base64(payload);
-    if (b64) {
-      writeSingleCookie(COOKIE_LAYERS[3], b64, tenYears, "");
-    }
+    if (b64) writeSingleCookie(COOKIE_LAYERS[3], b64, tenYears, "");
 
     for (let i = 0; i < LEGACY_QUIZ_KEYS.length; i++) {
       try { localStorage.setItem(LEGACY_QUIZ_KEYS[i], payload); } catch (e) {}
       try { sessionStorage.setItem(LEGACY_QUIZ_KEYS[i], payload); } catch (e) {}
     }
+    try { localStorage.setItem(QUIZ_KEY + FP_SUFFIX, payload); } catch (e) {}
+    try { sessionStorage.setItem(QUIZ_KEY + FP_SUFFIX, payload); } catch (e) {}
+    writeSingleCookie(QUIZ_KEY + FP_SUFFIX, payload, tenYears, "");
     try { window.name = WIN_MARKER + ":" + payload; } catch (e) {}
+
+    writeIndexedDbLock(QUIZ_KEY, payload);
+    writeCacheLock(QUIZ_KEY, payload);
+    writeCacheLock(QUIZ_KEY + FP_SUFFIX, payload);
   }
 
   function showScreen(id) {
-    document.querySelectorAll(".screen").forEach(function(s) {
-      s.classList.remove("active");
-    });
+    document.querySelectorAll(".screen").forEach(function(s) { s.classList.remove("active"); });
     const target = document.getElementById(id);
     if (target) target.classList.add("active");
+    window.scrollTo(0, 0);
   }
 
   function showExpiredScreen() {
+    quizActive = false;
     clearInterval(timerInterval);
     clearTimeout(advanceTimeout);
-    clearInterval(feedbackCountdownInterval);
     const hero = document.getElementById("locked-hero-box");
     if (hero) {
       hero.innerHTML =
@@ -901,8 +1004,10 @@
     }
     const data = readLockRecord();
     if (data && data.completed) {
+      quizActive = false;
       studentName = data.student || "غير محدد";
       correctCount = typeof data.correct === "number" ? data.correct : 0;
+      if (Array.isArray(data.mistakes)) wrongAnswers = data.mistakes;
       const lockedStudentEl = document.getElementById("locked-student");
       const lockedScoreEl = document.getElementById("locked-score");
       if (lockedStudentEl) lockedStudentEl.textContent = "الطالب: " + studentName;
@@ -910,8 +1015,44 @@
       showScreen("locked-screen");
       return true;
     }
+    if (hasPreStartAttemptLock(QUIZ_KEY)) {
+      quizActive = false;
+      const hero = document.getElementById("locked-hero-box");
+      if (hero) {
+        hero.innerHTML = '<div class="hero-icon">🔒</div><h2>تم بدء الاختبار مسبقاً</h2><p>لا يُسمح بإعادة فتح أو إعادة محاولة الاختبار من نفس المتصفح.</p><div class="warning-note">⚠️ تم قفل الجلسة السابقة.</div><p class="footer-wish">Удачи вам!</p>';
+      }
+      showScreen("locked-screen");
+      return true;
+    }
     return false;
   }
+
+  // Anti-cheat: Lock quiz immediately if student switches tabs/apps during active quiz
+  document.addEventListener("visibilitychange", function() {
+    if (document.hidden && quizActive) {
+      quizActive = false;
+      clearInterval(timerInterval);
+      clearTimeout(advanceTimeout);
+      writeLockRecord(studentName, correctCount, QUESTIONS.length, wrongAnswers);
+      const hero = document.getElementById("locked-hero-box");
+      if (hero) {
+        hero.innerHTML =
+          '<div class="hero-icon">🚫</div>' +
+          '<h2>تم قفل الاختبار لمغادرة الصفحة</h2>' +
+          '<p>تم رصد خروجك من صفحة الاختبار أثناء الحل، وبموجب قواعد الحماية تم إنهاء المحاولة وتثبيت النتيجة الحالية.</p>' +
+          '<div class="summary-box">' +
+          '<div class="summary-student">الطالب: ' + (studentName || "غير محدد") + '</div>' +
+          '<strong>' + correctCount + ' / ' + QUESTIONS.length + '</strong>' +
+          '<span>النتيجة عند الإغلاق</span>' +
+          '</div>' +
+          '<button type="button" class="wa-btn" id="cheat-wa-btn">إرسال النتيجة عبر الواتساب</button>' +
+          '<p class="footer-wish">Удачи вам!</p>';
+        const cBtn = document.getElementById("cheat-wa-btn");
+        if (cBtn) cBtn.addEventListener("click", sendToWhatsAppFromLocked);
+      }
+      showScreen("locked-screen");
+    }
+  });
 
   function startQuiz() {
     if (checkAlreadyCompleted()) return;
@@ -929,10 +1070,12 @@
 
     if (errEl) errEl.textContent = "";
     studentName = rawName;
+    writePreStartAttemptLock(QUIZ_KEY, studentName);
     currentIndex = 0;
     correctCount = 0;
     wrongAnswers = [];
     carryoverSeconds = 0;
+    quizActive = true;
     showScreen("game-screen");
     loadQuestion();
   }
@@ -945,29 +1088,15 @@
 
     const bar = document.getElementById("timer-bar");
     const timeTxt = document.getElementById("hud-time");
-    if (bar) {
-      bar.style.width = "100%";
-      bar.style.backgroundColor = "#F59E0B";
-    }
-    if (timeTxt) {
-      timeTxt.textContent = Math.ceil(timeRemaining) + "s";
-      timeTxt.style.color = "#F59E0B";
-    }
+    if (bar) { bar.style.width = "100%"; bar.style.backgroundColor = "#F59E0B"; }
+    if (timeTxt) { timeTxt.textContent = Math.ceil(timeRemaining) + "s"; timeTxt.style.color = "#F59E0B"; }
 
     timerInterval = setInterval(function() {
-      if (locked) {
-        clearInterval(timerInterval);
-        return;
-      }
+      if (locked || !quizActive) { clearInterval(timerInterval); return; }
       timeRemaining -= 0.1;
       const clamped = Math.max(0, timeRemaining);
-      if (bar) {
-        bar.style.width = ((clamped / initialTotal) * 100) + "%";
-      }
-      if (timeTxt) {
-        timeTxt.textContent = Math.ceil(clamped) + "s";
-      }
-
+      if (bar) bar.style.width = ((clamped / initialTotal) * 100) + "%";
+      if (timeTxt) timeTxt.textContent = Math.ceil(clamped) + "s";
       if (clamped <= 5) {
         if (bar) bar.style.backgroundColor = "#EF4444";
         if (timeTxt) timeTxt.style.color = "#F87171";
@@ -984,7 +1113,6 @@
 
   function loadQuestion() {
     clearTimeout(advanceTimeout);
-    clearInterval(feedbackCountdownInterval);
     locked = false;
     const item = QUESTIONS[currentIndex];
 
@@ -997,12 +1125,6 @@
     pill.className = "status-pill";
     pill.textContent = "";
 
-    const fbBox = document.getElementById("feedback-box");
-    fbBox.classList.remove("show");
-    document.getElementById("feedback-title").textContent = "";
-    document.getElementById("feedback-reason").textContent = "";
-    document.getElementById("feedback-countdown").textContent = "";
-
     document.getElementById("q-text").textContent = item.q;
 
     const optsList = document.getElementById("opts-list");
@@ -1014,71 +1136,25 @@
       btn.className = "ans-btn";
       btn.dataset.idx = String(idx);
       btn.innerHTML = "<span><strong>" + LETTERS[idx] + "</strong> " + opt + "</span><span></span>";
-      btn.addEventListener("click", function() {
-        selectAnswer(btn, idx);
-      });
+      btn.addEventListener("click", function() { selectAnswer(btn, idx); });
       optsList.appendChild(btn);
     });
 
     startTimer();
   }
 
-  function lockOptionsCorrect(chosenBtn) {
+  function lockOptionsWithoutReveal(chosenBtn, isCorrect) {
     document.querySelectorAll(".ans-btn").forEach(function(btn) {
       btn.disabled = true;
       if (btn === chosenBtn) {
-        btn.classList.add("selected-lock");
+        btn.classList.add(isCorrect ? "selected-lock" : "wrong-lock");
       } else {
         btn.classList.add("dimmed");
       }
     });
-  }
-
-  function revealWrongAndShowExplanation(chosenIdx, item) {
-    const correctIdx = item.ans;
-    document.querySelectorAll(".ans-btn").forEach(function(btn) {
-      btn.disabled = true;
-      const idx = Number(btn.dataset.idx);
-      const badgeSpan = btn.querySelector("span:last-child");
-      if (idx === correctIdx) {
-        btn.classList.add("correct-reveal");
-        if (badgeSpan) badgeSpan.textContent = "✔";
-      } else if (idx === chosenIdx) {
-        btn.classList.add("wrong-reveal");
-        if (badgeSpan) badgeSpan.textContent = "✘";
-      } else {
-        btn.classList.add("dimmed");
-      }
-    });
-
-    const fbBox = document.getElementById("feedback-box");
-    const fbTitle = document.getElementById("feedback-title");
-    const fbReason = document.getElementById("feedback-reason");
-    const fbCount = document.getElementById("feedback-countdown");
-
-    fbTitle.textContent = "✔ الإجابة الصحيحة: " + LETTERS[correctIdx] + " " + item.opts[correctIdx];
-    fbReason.textContent = "السبب: " + item.exp;
-    fbBox.classList.add("show");
-
-    let leftMs = WRONG_READ_MS;
-    fbCount.textContent = "الانتقال التلقائي خلال " + Math.ceil(leftMs / 1000) + " ثوانٍ...";
-    clearInterval(feedbackCountdownInterval);
-    feedbackCountdownInterval = setInterval(function() {
-      leftMs -= 200;
-      if (leftMs <= 0) {
-        clearInterval(feedbackCountdownInterval);
-        fbCount.textContent = "جارٍ الانتقال...";
-      } else {
-        fbCount.textContent = "الانتقال التلقائي خلال " + Math.ceil(leftMs / 1000) + " ثوانٍ...";
-      }
-    }, 200);
-
-    clearTimeout(advanceTimeout);
-    advanceTimeout = setTimeout(goToNextOrFinish, WRONG_READ_MS);
   }
 
   function goToNextOrFinish() {
-    clearInterval(feedbackCountdownInterval);
     if (currentIndex < QUESTIONS.length - 1) {
       currentIndex++;
       loadQuestion();
@@ -1088,45 +1164,49 @@
   }
 
   function selectAnswer(chosenBtn, chosenIdx) {
-    if (locked) return;
+    if (locked || !quizActive) return;
     locked = true;
     clearInterval(timerInterval);
     carryoverSeconds = Math.max(0, timeRemaining);
 
     const item = QUESTIONS[currentIndex];
     const isCorrect = chosenIdx === item.ans;
+    const pill = document.getElementById("status-pill");
+
+    lockOptionsWithoutReveal(chosenBtn, isCorrect);
 
     if (isCorrect) {
-      lockOptionsCorrect(chosenBtn);
       correctCount++;
       document.getElementById("hud-score").textContent = correctCount;
-      const pill = document.getElementById("status-pill");
       pill.textContent = "إجابة صحيحة";
       pill.className = "status-pill ok";
-
-      clearTimeout(advanceTimeout);
-      advanceTimeout = setTimeout(goToNextOrFinish, CORRECT_ADVANCE_MS);
     } else {
-      document.getElementById("hud-score").textContent = correctCount;
-      const pill = document.getElementById("status-pill");
+      wrongAnswers.push({ id: item.id, chosen: chosenIdx });
       pill.textContent = "إجابة خاطئة";
       pill.className = "status-pill no";
-
-      revealWrongAndShowExplanation(chosenIdx, item);
     }
+
+    clearTimeout(advanceTimeout);
+    advanceTimeout = setTimeout(goToNextOrFinish, NEXT_ADVANCE_MS);
   }
 
   function handleTimeout() {
-    if (locked) return;
+    if (locked || !quizActive) return;
     locked = true;
     const item = QUESTIONS[currentIndex];
     wrongAnswers.push({ id: item.id, chosen: -1 });
+
+    document.querySelectorAll(".ans-btn").forEach(function(btn) {
+      btn.disabled = true;
+      btn.classList.add("dimmed");
+    });
 
     const pill = document.getElementById("status-pill");
     pill.textContent = "انتهى الوقت";
     pill.className = "status-pill no";
 
-    revealWrongAndShowExplanation(-1, item);
+    clearTimeout(advanceTimeout);
+    advanceTimeout = setTimeout(goToNextOrFinish, NEXT_ADVANCE_MS);
   }
 
   function renderReviewScreen() {
@@ -1136,14 +1216,12 @@
       : ((data && Array.isArray(data.mistakes)) ? data.mistakes : []);
 
     const displayStudent = studentName || (data && data.student) || "غير محدد";
-    const displayCorrect = (typeof correctCount === "number" && correctCount > 0)
+    const displayCorrect = (typeof correctCount === "number")
       ? correctCount
       : ((data && typeof data.correct === "number") ? data.correct : 0);
 
-    const revStudentEl = document.getElementById("review-student");
-    const revScoreEl = document.getElementById("review-score");
-    if (revStudentEl) revStudentEl.textContent = "الطالب: " + displayStudent;
-    if (revScoreEl) revScoreEl.textContent = displayCorrect + " / " + QUESTIONS.length;
+    document.getElementById("review-student").textContent = "الطالب: " + displayStudent;
+    document.getElementById("review-score").textContent = displayCorrect + " / " + QUESTIONS.length;
 
     const listEl = document.getElementById("review-list");
     const subEl = document.getElementById("review-subtitle");
@@ -1192,76 +1270,104 @@
   }
 
   function finishQuiz() {
+    quizActive = false;
     clearInterval(timerInterval);
     clearTimeout(advanceTimeout);
-    clearInterval(feedbackCountdownInterval);
     document.getElementById("progress-bar").style.width = "100%";
     document.getElementById("final-student").textContent = "الطالب: " + studentName;
     document.getElementById("final-correct").textContent = correctCount + " / " + QUESTIONS.length;
 
     writeLockRecord(studentName, correctCount, QUESTIONS.length, wrongAnswers);
-
     renderReviewScreen();
   }
 
   function buildWhatsAppUrl(nameVal, scoreVal) {
+    const phone = WHATSAPP_PHONE;
     const msg =
       "نتيجة اختبار قواعد اللغة الروسية (26–50)\n" +
       "الاسم الثلاثي للطالب: " + nameVal + "\n" +
       "الدرجة: " + scoreVal + " / " + QUESTIONS.length;
-    return "https://wa.me/" + WHATSAPP_PHONE + "?text=" + encodeURIComponent(msg);
+    const message = encodeURIComponent(msg);
+    return `https://api.whatsapp.com/send?phone=${phone}&text=${message}`;
   }
 
   function triggerWhatsAppNavigation(url) {
-    try {
-      const a = document.createElement("a");
-      a.href = url;
-      a.target = "_top";
-      a.rel = "noopener noreferrer";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    } catch (e) {}
+    const manualLink = document.getElementById("manual-wa-link");
+    if (manualLink) manualLink.href = url;
 
-    setTimeout(function() {
-      try {
-        window.location.href = url;
-      } catch (e) {}
-    }, 80);
-
-    setTimeout(function() {
-      try {
-        window.open("", "_self");
-        window.close();
-      } catch (e) {}
-    }, 450);
-
-    setTimeout(function() {
-      showScreen("closed-screen");
-    }, 1150);
+    window.open(url, "_blank", "noopener,noreferrer");
+    setTimeout(function() { showScreen("closed-screen"); }, 900);
   }
 
   function sendToWhatsApp() {
-    const url = buildWhatsAppUrl(studentName || "غير محدد", correctCount);
-    triggerWhatsAppNavigation(url);
+    triggerWhatsAppNavigation(buildWhatsAppUrl(studentName || "غير محدد", correctCount));
   }
 
   function sendToWhatsAppFromLocked() {
     const data = readLockRecord();
     const n = (data && data.student) || studentName || "غير محدد";
     const s = (data && typeof data.correct === "number") ? data.correct : correctCount;
-    const url = buildWhatsAppUrl(n, s);
-    triggerWhatsAppNavigation(url);
+    triggerWhatsAppNavigation(buildWhatsAppUrl(n, s));
+  }
+
+  function checkLocksAsync() {
+    if (readLockRecord()) return;
+    Promise.all([
+      readIndexedDbLock(QUIZ_KEY),
+      readCacheLock(QUIZ_KEY),
+      readCacheLock(QUIZ_KEY + FP_SUFFIX)
+    ]).then(function(results) {
+      for (let i = 0; i < results.length; i++) {
+        const rec = parseRecord(results[i]);
+        if (rec && rec.completed) {
+          writeLockRecord(rec.student, rec.correct, rec.total, rec.mistakes);
+          checkAlreadyCompleted();
+          return;
+        }
+      }
+      Promise.all([
+        readIndexedDbLock(QUIZ_KEY + "_started"),
+        readCacheLock(QUIZ_KEY + "_started"),
+        readCacheLock(QUIZ_KEY + "_started" + FP_SUFFIX)
+      ]).then(function(sResults) {
+        if (sResults.some(Boolean) && !readLockRecord()) {
+          const hero = document.getElementById("locked-hero-box");
+          if (hero) {
+            hero.innerHTML = '<div class="hero-icon">🔒</div><h2>تم بدء الاختبار مسبقاً</h2><p>لا يُسمح بإعادة فتح أو إعادة محاولة الاختبار من نفس المتصفح.</p><div class="warning-note">⚠️ تم قفل الجلسة السابقة.</div><p class="footer-wish">Удачи вам!</p>';
+          }
+          showScreen("locked-screen");
+        }
+      });
+    });
   }
 
   document.getElementById("start-btn").addEventListener("click", startQuiz);
   document.getElementById("locked-wa-btn").addEventListener("click", sendToWhatsAppFromLocked);
+  document.getElementById("locked-review-btn").addEventListener("click", renderReviewScreen);
   document.getElementById("end-review-btn").addEventListener("click", renderReviewScreen);
   document.getElementById("end-wa-btn").addEventListener("click", sendToWhatsApp);
   document.getElementById("review-wa-btn").addEventListener("click", sendToWhatsApp);
 
+  // Prevent accidental back-button exit during active quiz
+  window.addEventListener("beforeunload", function(e) {
+    if (quizActive) {
+      writeLockRecord(studentName, correctCount, QUESTIONS.length, wrongAnswers);
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+  try {
+    history.pushState(null, "", location.href);
+    window.addEventListener("popstate", function() {
+      if (quizActive) {
+        history.pushState(null, "", location.href);
+      }
+    });
+  } catch (e) {}
+
   checkAlreadyCompleted();
-  window.addEventListener("pageshow", checkAlreadyCompleted);
+  checkLocksAsync();
+  window.addEventListener("pageshow", function() { checkAlreadyCompleted(); checkLocksAsync(); });
 })();
 </script>
 </body>
